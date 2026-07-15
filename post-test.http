@@ -1,0 +1,28 @@
+### 게시글 작성
+POST http://localhost:8080/posts
+Content-Type: application/json
+
+{
+  "title": "Spring Boot 스터디 모집",
+  "content": "매주 토요일 오전에 진행합니다.",
+  "capacity": 5
+}
+
+### 게시글 전체 조회
+GET http://localhost:8080/posts
+
+### 게시글 단건 조회
+GET http://localhost:8080/posts/1
+
+### 게시글 수정
+PATCH http://localhost:8080/posts/5
+Content-Type: application/json
+
+{
+  "title": "수정된 Spring 스터디",
+  "content": "매주 일요일 진행",
+  "capacity":2
+}
+
+### 게시글 삭제
+DELETE http://localhost:8080/posts/4
