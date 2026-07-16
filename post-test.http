@@ -26,3 +26,28 @@ Content-Type: application/json
 
 ### 게시글 삭제
 DELETE http://localhost:8080/posts/4
+
+
+### 회원 가입
+POST http://localhost:8080/members
+Content-Type: application/json
+
+{
+  "name": "홍길동",
+  "email": "hong@uos.ac.kr",
+  "password": "12345678",
+  "department": "컴퓨터공학과",
+  "grade": 3
+}
+
+### Validation test
+POST http://localhost:8080/members
+Content-Type: application/json
+
+{
+"name": "",
+"email": "abc",
+"password": "12",
+"department": "",
+"grade": 0
+}
