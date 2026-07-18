@@ -18,15 +18,20 @@ public class Post {
     @Enumerated(EnumType.STRING)
     private PostStatus status;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "member_id")
+    private Member member;
+
     protected Post(){
     }
-    public Post(String title, String content, int capacity){
+    public Post(String title, String content, int capacity, Member member){
         this.title = title;
         this.content = content;
         this.capacity = capacity;
         this.status = PostStatus.RECRUITING;
+        this.member = member;
     }
-    public void Update(String title, String content, int capacity){
+    public void update(String title, String content, int capacity){
         this.title = title;
         this.content = content;
         this.capacity = capacity;
@@ -54,4 +59,6 @@ public class Post {
     public PostStatus getStatus() {
         return status;
     }
+
+    public Member getMember() { return member;}
 }

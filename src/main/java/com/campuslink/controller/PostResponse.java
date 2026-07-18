@@ -1,5 +1,6 @@
 package com.campuslink.controller;
 
+import com.campuslink.domain.Post;
 import com.campuslink.domain.PostStatus;
 
 public class PostResponse {
@@ -9,19 +10,15 @@ public class PostResponse {
     private final String content;
     private final int capacity;
     private final PostStatus status;
+    private final String memberName;
 
-    public PostResponse(
-            Long id,
-            String title,
-            String content,
-            int capacity,
-            PostStatus status
-    ) {
-        this.id = id;
-        this.title = title;
-        this.content = content;
-        this.capacity = capacity;
-        this.status = status;
+    public PostResponse(Post post) {
+        this.id = post.getId();
+        this.title = post.getTitle();
+        this.content = post.getContent();
+        this.capacity = post.getCapacity();
+        this.status = post.getStatus();
+        this.memberName = post.getMember().getName();
     }
 
     public Long getId() {
@@ -43,4 +40,6 @@ public class PostResponse {
     public PostStatus getStatus() {
         return status;
     }
+
+    public String getMemberName() {return memberName;}
 }

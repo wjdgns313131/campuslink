@@ -19,23 +19,14 @@ public class PostController {
 
     @PostMapping
     public Long createPost(@Valid @RequestBody PostCreateRequest request) {
-        return postService.createPost(
-                request.getTitle(),
-                request.getContent(),
-                request.getCapacity()
-        );
+        return postService.createPost(request);
     }
 
     @GetMapping
     public List<PostResponse> getPosts() {
         return postService.findAllPosts()
                 .stream()
-                .map(post -> new PostResponse(
-                        post.getId(),
-                        post.getTitle(),
-                        post.getContent(),
-                        post.getCapacity(),
-                        post.getStatus()
+                .map(post -> new PostResponse(post
                 ))
                 .toList();
     }
@@ -44,13 +35,7 @@ public class PostController {
     public PostResponse getPost(@PathVariable Long id) {
         Post post = postService.findPost(id);
 
-        return new PostResponse(
-                post.getId(),
-                post.getTitle(),
-                post.getContent(),
-                post.getCapacity(),
-                post.getStatus()
-        );
+        return new PostResponse(post);
     }
     @PatchMapping("/{id}")
     public void updatePost(@PathVariable Long id,@Valid @RequestBody PostUpdateRequest postUpdateRequest){

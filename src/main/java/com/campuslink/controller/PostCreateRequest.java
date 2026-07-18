@@ -2,6 +2,7 @@ package com.campuslink.controller;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 public class PostCreateRequest {
 
@@ -14,6 +15,9 @@ public class PostCreateRequest {
     @Min(value = 1, message = "모집 인원은 1명 이상이어야 합니다.")
     private int capacity;
 
+    @NotNull(message = "작성자는 필수입니다.")
+    private Long memberId;
+
     public String getTitle() {
         return title;
     }
@@ -25,6 +29,9 @@ public class PostCreateRequest {
     public int getCapacity() {
         return capacity;
     }
+
+    public Long getMemberId() { return memberId;}
+
     public void setTitle(String title) {
         this.title = title;
     }
