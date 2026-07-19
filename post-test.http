@@ -34,11 +34,11 @@ POST http://localhost:8080/members
 Content-Type: application/json
 
 {
-  "name": "안수용",
-  "email": "hon@uos.ac.kr",
+  "name": "손영창",
+  "email": "honyy@uos.ac.kr",
   "password": "32450039",
-  "department": "공간디자인",
-  "grade": 4
+  "department": "경영",
+  "grade": 3
 }
 
 ### Validation test
@@ -51,4 +51,15 @@ Content-Type: application/json
 "password": "12",
 "department": "",
 "grade": 0
+}
+
+
+### 댓글 생성
+POST http://localhost:8080/comments
+Content-Type: application/json
+
+{
+"content": "안녕하세요!",
+"memberId": 5,
+"postId": 9
 }
