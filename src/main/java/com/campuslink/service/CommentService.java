@@ -2,6 +2,7 @@ package com.campuslink.service;
 
 import com.campuslink.controller.CommentCreateRequest;
 import com.campuslink.controller.CommentResponse;
+import com.campuslink.controller.CommentUpdateRequest;
 import com.campuslink.controller.PostResponse;
 import com.campuslink.domain.Comment;
 import com.campuslink.domain.Member;
@@ -27,7 +28,7 @@ public class CommentService {
 
     public CommentResponse createComment(CommentCreateRequest request){
         Member member = memberRepository.findById(request.getMemberId())
-                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니"));
+                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니다."));
         Post post = postRepository.findById(request.getPostId())
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 게시글입니다"));
 
@@ -44,5 +45,15 @@ public class CommentService {
     public Comment findComment (Long id){
         return commentRepository.findById(id).
                 orElseThrow(()-> new IllegalArgumentException("존재하지 않는 댓글입니다."));
+    }
+
+
+    @Transactional
+    public CommentResponse updateComment (Long id, CommentUpdateRequest request){
+        Comment comment = commentRepository.findById(id).
+                orElseThrow(()->new IllegalArgumentException("존재하지 않는 댓글입니다."));
+        comment.update(request.getContent());
+
+        return CommentResponse.from(comment);
     }
 }
