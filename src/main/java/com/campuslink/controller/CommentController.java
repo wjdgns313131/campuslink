@@ -27,4 +27,9 @@ public class CommentController {
     public CommentResponse updateComment(@PathVariable Long id ,@Valid @RequestBody CommentUpdateRequest request){
         return commentService.updateComment(id,request);
     }
+
+    @DeleteMapping("/{id}")
+    public void deleteComment(@PathVariable Long id){
+        commentService.deleteComment(id);
+    }
 }
