@@ -17,4 +17,9 @@ public class CommentController {
     public CommentResponse createComment(@Valid @RequestBody CommentCreateRequest request){
         return commentService.createComment(request);
     }
+
+    @GetMapping("/{id}")
+    public CommentResponse findComment(@PathVariable Long id){
+        return CommentResponse.from(commentService.findComment(id));
+    }
 }

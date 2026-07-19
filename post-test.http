@@ -63,3 +63,6 @@ Content-Type: application/json
 "memberId": 5,
 "postId": 9
 }
+
+###  댓글 조회
+GET http://localhost:8080/comments/4
