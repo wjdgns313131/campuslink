@@ -4,9 +4,9 @@ Content-Type: application/json
 
 {
   "title": "Spring Boot 스터디 모집",
-  "content": "매주 토요일 오전에 진행합니다.",
-  "capacity": 8,
-  "memberId": 4
+  "content": "매주 금요일 오전에 진행합니다.",
+  "capacity": 1,
+  "memberId": 2
 }
 
 ### 게시글 전체 조회
@@ -85,8 +85,23 @@ DELETE http://localhost:8080/comments/3
 ### 제목 검색
 GET http://localhost:8080/posts/search?keyword=Spring
 
+### 제목 검색,페이지
+GET http://localhost:8080/posts?keyword=Spring&page=0&size=3
+
 ### 상태 검색
 GET http://localhost:8080/posts/search?status=RECRUITING
 
+### 상태 검색,페이지
+GET http://localhost:8080/posts?status=OPEN&page=0&size=3
+
 ### 제목 + 상태 검색
 GET http://localhost:8080/posts/search?keyword=Spring&status=RECRUITING
+
+### 제목 + 상태 검색,페이지
+GET http://localhost:8080/posts?keyword=Spring&status=OPEN&page=0&size=3
+
+### 게시글 첫 페이지 조회
+GET http://localhost:8080/posts?page=0&size=3
+
+### 게시글 두번째 페이지 조회
+GET http://localhost:8080/posts?page=1&size=3
