@@ -1,6 +1,9 @@
 package com.campuslink.controller;
 
+import com.campuslink.domain.Comment;
 import com.campuslink.domain.Post;
+import com.campuslink.domain.PostStatus;
+import com.campuslink.service.CommentService;
 import com.campuslink.service.PostService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
@@ -12,9 +15,11 @@ import java.util.List;
 public class PostController {
 
     private final PostService postService;
+    private final CommentService commentService;
 
-    public PostController(PostService postService) {
+    public PostController(PostService postService, CommentService commentService) {
         this.postService = postService;
+        this.commentService = commentService;
     }
 
     @PostMapping
@@ -23,28 +28,17 @@ public class PostController {
     }
 
     @GetMapping
-    public List<PostResponse> getPosts() {
-        return postService.findAllPosts()
-                .stream()
-                .map(post -> new PostResponse(post
-                ))
-                .toList();
+    public List<PostSummaryResponse> getPosts() {
+        return postService.findAllPosts();
     }
 
     @GetMapping("/{id}")
     public PostResponse getPost(@PathVariable Long id) {
-        Post post = postService.findPost(id);
-
-        return new PostResponse(post);
+        return postService.findPost(id);
     }
     @PatchMapping("/{id}")
     public void updatePost(@PathVariable Long id,@Valid @RequestBody PostUpdateRequest postUpdateRequest){
-        postService.updatePost(
-                id,
-                postUpdateRequest.getTitle(),
-                postUpdateRequest.getContent(),
-                postUpdateRequest.getCapacity()
-        );
+        postService.updatePost(id,postUpdateRequest);
 
     }
     @DeleteMapping("/{id}")
@@ -57,5 +51,25 @@ public class PostController {
         postService.closePost(id);
     }
 
+    @GetMapping("/search")
+    public List<PostSummaryResponse> search(
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) PostStatus status
+    ) {
+
+        if (keyword != null && status != null) {
+            return postService.searchByTitleAndStatus(keyword, status);
+        }
+
+        if (keyword != null) {
+            return postService.searchByTitle(keyword);
+        }
+
+        if (status != null) {
+            return postService.searchByStatus(status);
+        }
+
+        throw new IllegalArgumentException("검색 조건을 입력하세요.");
+    }
 
 }

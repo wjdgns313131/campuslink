@@ -42,9 +42,11 @@ public class CommentService {
 
     }
 
-    public Comment findComment (Long id){
-        return commentRepository.findById(id).
+    public CommentResponse findComment (Long id){
+        Comment comment = commentRepository.findById(id).
                 orElseThrow(()-> new IllegalArgumentException("존재하지 않는 댓글입니다."));
+        return CommentResponse.from(comment);
+
     }
 
 

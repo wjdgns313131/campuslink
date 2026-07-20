@@ -20,7 +20,7 @@ public class CommentController {
 
     @GetMapping("/{id}")
     public CommentResponse findComment(@PathVariable Long id){
-        return CommentResponse.from(commentService.findComment(id));
+        return commentService.findComment(id);
     }
 
     @PatchMapping("/{id}")

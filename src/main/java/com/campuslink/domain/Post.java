@@ -2,6 +2,9 @@ package com.campuslink.domain;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 public class Post {
 
@@ -21,6 +24,9 @@ public class Post {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "member_id")
     private Member member;
+
+    @OneToMany(mappedBy = "post")
+    private List<Comment> comments = new ArrayList<>();
 
     protected Post(){
     }
@@ -61,4 +67,8 @@ public class Post {
     }
 
     public Member getMember() { return member;}
+
+    public List<Comment> getComments() {
+        return comments;
+    }
 }
