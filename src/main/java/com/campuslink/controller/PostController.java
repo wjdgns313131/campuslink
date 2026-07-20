@@ -6,6 +6,9 @@ import com.campuslink.domain.PostStatus;
 import com.campuslink.service.CommentService;
 import com.campuslink.service.PostService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -28,8 +31,8 @@ public class PostController {
     }
 
     @GetMapping
-    public List<PostSummaryResponse> getPosts() {
-        return postService.findAllPosts();
+    public PageResponse<PostSummaryResponse> getPosts(Pageable pageable) {
+        return postService.findAllPosts(pageable);
     }
 
     @GetMapping("/{id}")
@@ -52,21 +55,22 @@ public class PostController {
     }
 
     @GetMapping("/search")
-    public List<PostSummaryResponse> search(
+    public PageResponse<PostSummaryResponse> search(
             @RequestParam(required = false) String keyword,
-            @RequestParam(required = false) PostStatus status
+            @RequestParam(required = false) PostStatus status,
+            @PageableDefault(size = 10, sort = "id") Pageable pageable
     ) {
 
         if (keyword != null && status != null) {
-            return postService.searchByTitleAndStatus(keyword, status);
+            return postService.searchByTitleAndStatus(keyword, status,pageable);
         }
 
         if (keyword != null) {
-            return postService.searchByTitle(keyword);
+            return postService.searchByTitle(keyword,pageable);
         }
 
         if (status != null) {
-            return postService.searchByStatus(status);
+            return postService.searchByStatus(status,pageable);
         }
 
         throw new IllegalArgumentException("검색 조건을 입력하세요.");

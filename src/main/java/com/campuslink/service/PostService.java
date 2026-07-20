@@ -9,6 +9,8 @@ import com.campuslink.exception.PostNotFoundException;
 import com.campuslink.repository.CommentRepository;
 import com.campuslink.repository.MemberRepository;
 import com.campuslink.repository.PostRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -39,20 +41,10 @@ public class PostService {
         return savedPost.getId();
     }
 
-    public List<PostSummaryResponse> findAllPosts() {
-        List<Post> posts = postRepository.findAll();
-        List<PostSummaryResponse> postSummaryResponses =
-                posts.stream()
-                        .map(post -> new PostSummaryResponse(
-                                post.getId(),
-                                post.getTitle(),
-                                post.getMember().getName(),
-                                post.getStatus(),
-                                post.getCapacity()
-                                )
-                        )
-                        .toList();
-        return postSummaryResponses;
+    public PageResponse<PostSummaryResponse> findAllPosts(Pageable pageable) {
+        Page<PostSummaryResponse> posts = postRepository.findAll(pageable)
+                .map(PostSummaryResponse::from);
+        return new PageResponse<>(posts);
     }
 
     public PostResponse findPost(Long id) {
@@ -84,25 +76,23 @@ public class PostService {
 
     }
 
-    public List<PostSummaryResponse> searchByTitle (String keyword){
-        return postRepository.findByTitleContaining(keyword)
-                .stream()
-                .map(PostSummaryResponse::from)
-                .toList();
+    public PageResponse<PostSummaryResponse> searchByTitle (String keyword,Pageable pageable){
+        Page<PostSummaryResponse> response = postRepository.findByTitleContaining(keyword,pageable)
+                .map(PostSummaryResponse::from);
+        return new PageResponse<>(response);
+
     }
 
-    public List<PostSummaryResponse> searchByStatus(PostStatus status){
-        return postRepository.findByStatus(status)
-                .stream()
-                .map(PostSummaryResponse::from)
-                .toList();
+    public PageResponse<PostSummaryResponse> searchByStatus(PostStatus status, Pageable pageable){
+        Page<PostSummaryResponse> response = postRepository.findByStatus(status,pageable)
+                .map(PostSummaryResponse::from);
+        return new PageResponse<>(response);
     }
 
-    public List<PostSummaryResponse> searchByTitleAndStatus(String keyword, PostStatus status){
-        return postRepository.findByTitleContainingAndStatus(keyword,status)
-                .stream()
-                .map(PostSummaryResponse::from)
-                .toList();
+    public PageResponse<PostSummaryResponse> searchByTitleAndStatus(String keyword, PostStatus status, Pageable pageable){
+        Page<PostSummaryResponse> response = postRepository.findByTitleContainingAndStatus(keyword,status,pageable)
+                .map(PostSummaryResponse::from);
+        return new PageResponse<>(response);
     }
 
 }
