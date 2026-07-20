@@ -1,27 +1,28 @@
 package com.campuslink.controller;
 
+import com.campuslink.domain.Post;
 import com.campuslink.domain.PostStatus;
+
+import java.util.List;
 
 public class PostResponse {
 
-    private final Long id;
-    private final String title;
-    private final String content;
-    private final int capacity;
-    private final PostStatus status;
+    private  Long id;
+    private  String title;
+    private  String content;
+    private  int capacity;
+    private  PostStatus status;
+    private  String memberName;
+    private  List<CommentResponse> comments;
 
-    public PostResponse(
-            Long id,
-            String title,
-            String content,
-            int capacity,
-            PostStatus status
-    ) {
-        this.id = id;
-        this.title = title;
-        this.content = content;
-        this.capacity = capacity;
-        this.status = status;
+    public PostResponse(Post post, List<CommentResponse> comments) {
+        this.id = post.getId();
+        this.title = post.getTitle();
+        this.content = post.getContent();
+        this.capacity = post.getCapacity();
+        this.status = post.getStatus();
+        this.memberName = post.getMember().getName();
+        this.comments = comments;
     }
 
     public Long getId() {
@@ -42,5 +43,11 @@ public class PostResponse {
 
     public PostStatus getStatus() {
         return status;
+    }
+
+    public String getMemberName() {return memberName;}
+
+    public List<CommentResponse> getComments() {
+        return comments;
     }
 }
