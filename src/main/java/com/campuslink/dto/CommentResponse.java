@@ -1,4 +1,4 @@
-package com.campuslink.controller;
+package com.campuslink.dto;
 
 import com.campuslink.domain.Comment;
 

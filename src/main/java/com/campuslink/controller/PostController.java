@@ -1,17 +1,15 @@
 package com.campuslink.controller;
 
-import com.campuslink.domain.Comment;
-import com.campuslink.domain.Post;
+import com.campuslink.domain.Member;
 import com.campuslink.domain.PostStatus;
+import com.campuslink.dto.*;
 import com.campuslink.service.CommentService;
 import com.campuslink.service.PostService;
 import jakarta.validation.Valid;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/posts")
@@ -26,8 +24,8 @@ public class PostController {
     }
 
     @PostMapping
-    public Long createPost(@Valid @RequestBody PostCreateRequest request) {
-        return postService.createPost(request);
+    public PostSummaryResponse createPost(@Valid @RequestBody PostCreateRequest request, @AuthenticationPrincipal Member member) {
+        return postService.createPost(request,member);
     }
 
     @GetMapping
@@ -39,19 +37,22 @@ public class PostController {
     public PostResponse getPost(@PathVariable Long id) {
         return postService.findPost(id);
     }
+
+
     @PatchMapping("/{id}")
-    public void updatePost(@PathVariable Long id,@Valid @RequestBody PostUpdateRequest postUpdateRequest){
-        postService.updatePost(id,postUpdateRequest);
+    public void updatePost(@PathVariable Long id,@Valid @RequestBody PostUpdateRequest postUpdateRequest,@AuthenticationPrincipal Member member){
+        postService.updatePost(id,postUpdateRequest,member);
 
     }
     @DeleteMapping("/{id}")
-    public void deletePost(@PathVariable Long id){
-        postService.deletePost(id);
+    public void deletePost(@PathVariable Long id ,@AuthenticationPrincipal Member member)
+    {
+        postService.deletePost(id,member);
     }
 
     @PatchMapping("/{id}/close")
-    public void closePost(@PathVariable Long id){
-        postService.closePost(id);
+    public void closePost(@PathVariable Long id, @AuthenticationPrincipal Member member){
+        postService.closePost(id,member);
     }
 
     @GetMapping("/search")

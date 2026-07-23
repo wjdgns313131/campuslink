@@ -1,7 +1,7 @@
 package com.campuslink.service;
 
-import com.campuslink.controller.MemberCreateRequest;
-import com.campuslink.controller.MemberResponse;
+import com.campuslink.dto.MemberCreateRequest;
+import com.campuslink.dto.MemberResponse;
 import com.campuslink.domain.Member;
 import com.campuslink.exception.DuplicateEmailException;
 import com.campuslink.repository.MemberRepository;

@@ -1,36 +1,37 @@
 ### 게시글 작성
 POST http://localhost:8080/posts
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI2IiwiaWF0IjoxNzg0NzgxNzgxLCJleHAiOjE3ODQ3ODUzODF9.Z8UJ48ufDXDqKCvh-wEUZHzmC-YR_zd0Pmr4eLn76p27AxcmHzaItFMqkvaPA5F8xCyNYXIe__WFfGjoXAlspQ
 
 {
-  "title": "Spring Boot 스터디 모집",
-  "content": "매주 금요일 오전에 진행합니다.",
-  "capacity": 1,
-  "memberId": 2
+  "title": "스프링 스터디 모집",
+  "content": "매주 토요일 오후 2시에 진행합니다."
 }
 
 ### 게시글 전체 조회
-GET http://localhost:8080/posts
+GET http://localhost:8080/posts?page=0&size=3
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI2IiwiaWF0IjoxNzg0NzgyMjkyLCJleHAiOjE3ODQ3ODU4OTJ9.HB2ZHnVOSLjcDv-EbryzCCz6fcc7t5szwY70j47TRICAty-Mg8pB_hm20hhQoAN7ZwqoT6bLtcWxx0BPyQkQUA
 
 ### 게시글 단건 조회
 GET http://localhost:8080/posts/8
 
 ### 게시글 수정
-PATCH http://localhost:8080/posts/5
+PUT http://localhost:8080/posts/1
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI2IiwiaWF0IjoxNzg0NzgxNzgxLCJleHAiOjE3ODQ3ODUzODF9.Z8UJ48ufDXDqKCvh-wEUZHzmC-YR_zd0Pmr4eLn76p27AxcmHzaItFMqkvaPA5F8xCyNYXIe__WFfGjoXAlspQ
 
 {
-  "title": "수정된 Spring 스터디",
-  "content": "매주 일요일 진행",
-  "capacity":2
+  "title": "수정된 제목",
+  "content": "수정된 내용입니다.",
+  "capacity": 5
 }
 
 ### 게시글 닫기
 PATCH http://localhost:8080/posts/8/close
 
 ### 게시글 삭제
-DELETE http://localhost:8080/posts/4
-
+DELETE http://localhost:8080/posts/8
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI2IiwiaWF0IjoxNzg0NzgxNzgxLCJleHAiOjE3ODQ3ODUzODF9.Z8UJ48ufDXDqKCvh-wEUZHzmC-YR_zd0Pmr4eLn76p27AxcmHzaItFMqkvaPA5F8xCyNYXIe__WFfGjoXAlspQ
 
 ### 회원 가입
 POST http://localhost:8080/members
@@ -105,3 +106,25 @@ GET http://localhost:8080/posts?page=0&size=3
 
 ### 게시글 두번째 페이지 조회
 GET http://localhost:8080/posts?page=1&size=3
+
+
+### 회원가입
+POST http://localhost:8080/members
+Content-Type: application/json
+
+{
+  "name": "준영",
+  "email": "test22@test.com",
+  "password": "12345678",
+  "department": "컴공",
+  "grade": 3
+}
+
+### 로그인
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+  "email": "test@test.com",
+  "password": "12342390"
+}

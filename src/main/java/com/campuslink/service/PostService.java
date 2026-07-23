@@ -1,13 +1,12 @@
 package com.campuslink.service;
 
-import com.campuslink.controller.*;
 import com.campuslink.domain.Comment;
 import com.campuslink.domain.Member;
 import com.campuslink.domain.Post;
 import com.campuslink.domain.PostStatus;
+import com.campuslink.dto.*;
 import com.campuslink.exception.PostNotFoundException;
 import com.campuslink.repository.CommentRepository;
-import com.campuslink.repository.MemberRepository;
 import com.campuslink.repository.PostRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -19,12 +18,10 @@ import java.util.List;
 @Service
 public class PostService {
     private final PostRepository postRepository;
-    private final MemberRepository memberRepository;
     private final CommentRepository commentRepository;
 
-    public PostService(PostRepository postRepository, MemberRepository memberRepository, CommentRepository commentRepository) {
+    public PostService(PostRepository postRepository, CommentRepository commentRepository) {
         this.postRepository = postRepository;
-        this.memberRepository = memberRepository;
         this.commentRepository = commentRepository;
     }
 
@@ -33,12 +30,18 @@ public class PostService {
                 .orElseThrow(() -> new PostNotFoundException(id));
     }
 
-    public Long createPost(PostCreateRequest request) {
-        Member member = memberRepository.findById(request.getMemberId())
-                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니다."));
+    private void validateMember(Post post, Member loginMember) {
+        if (!post.getMember().getId().equals(loginMember.getId())) {
+            throw new IllegalArgumentException(
+                    "게시글 작성자만 수정하거나 삭제할 수 있습니다."
+            );
+        }
+    }
+
+    public PostSummaryResponse createPost(PostCreateRequest request, Member member) {
         Post post = new Post(request.getTitle(), request.getContent(), request.getCapacity(), member);
         Post savedPost = postRepository.save(post);
-        return savedPost.getId();
+        return PostSummaryResponse.from(savedPost);
     }
 
     public PageResponse<PostSummaryResponse> findAllPosts(Pageable pageable) {
@@ -59,19 +62,22 @@ public class PostService {
 
 
     @Transactional
-    public void updatePost(Long id, PostUpdateRequest request) {
+    public void updatePost(Long id, PostUpdateRequest request, Member member) {
         Post post = getPostOrThrow(id);
+        validateMember(post,member);
         post.update(request.getTitle(), request.getContent(), request.getCapacity());
     }
 
-    public void deletePost(Long id){
+    public void deletePost(Long id, Member member){
         Post post = getPostOrThrow(id);
+        validateMember(post,member);
         postRepository.delete(post);
     }
 
     @Transactional
-    public void closePost(Long id) {
+    public void closePost(Long id,Member member) {
         Post post = getPostOrThrow(id);
+        validateMember(post,member);
         post.close();
 
     }

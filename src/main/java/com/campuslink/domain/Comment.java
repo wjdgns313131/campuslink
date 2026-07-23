@@ -1,6 +1,5 @@
 package com.campuslink.domain;
 
-import com.campuslink.controller.CommentCreateRequest;
 import jakarta.persistence.*;
 
 @Entity

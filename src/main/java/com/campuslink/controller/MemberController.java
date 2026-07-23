@@ -1,6 +1,8 @@
 package com.campuslink.controller;
 
 
+import com.campuslink.dto.MemberCreateRequest;
+import com.campuslink.dto.MemberResponse;
 import com.campuslink.service.MemberService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;

@@ -1,7 +1,13 @@
 package com.campuslink.controller;
 
+import com.campuslink.domain.Member;
+import com.campuslink.dto.CommentCreateRequest;
+import com.campuslink.dto.CommentResponse;
+import com.campuslink.dto.CommentUpdateRequest;
+import com.campuslink.dto.MemberCreateRequest;
 import com.campuslink.service.CommentService;
 import jakarta.validation.Valid;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -14,8 +20,8 @@ public class CommentController {
     }
 
     @PostMapping
-    public CommentResponse createComment(@Valid @RequestBody CommentCreateRequest request){
-        return commentService.createComment(request);
+    public CommentResponse createComment(@Valid @RequestBody CommentCreateRequest request, @AuthenticationPrincipal Member member) {
+        return commentService.createComment(request,member);
     }
 
     @GetMapping("/{id}")
@@ -24,12 +30,12 @@ public class CommentController {
     }
 
     @PatchMapping("/{id}")
-    public CommentResponse updateComment(@PathVariable Long id ,@Valid @RequestBody CommentUpdateRequest request){
-        return commentService.updateComment(id,request);
+    public CommentResponse updateComment(@PathVariable Long id ,@Valid @RequestBody CommentUpdateRequest request,@AuthenticationPrincipal Member member){
+        return commentService.updateComment(id,request,member);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteComment(@PathVariable Long id){
-        commentService.deleteComment(id);
+    public void deleteComment(@PathVariable Long id, @AuthenticationPrincipal Member member){
+        commentService.deleteComment(id,member);
     }
 }
